@@ -1,6 +1,7 @@
-import { formatAmount, formatDate, formatHoursFlexibility } from '@/lib/format';
+import { formatAmount, formatDate, formatFileSize, formatHoursFlexibility } from '@/lib/format';
 import { PAYMENT_BOUNDARY_NOTICE } from '@/constants/notices';
 import { Form, Head, Link } from '@inertiajs/react';
+import { Download, FileText } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { TaskStatusBadge } from '@/components/task-status-badge';
@@ -38,6 +39,12 @@ type Applicant = {
         profileUrl: string;
         ratingSummary: import('@/components/rating-summary').RatingSummaryData;
     };
+    resume?: {
+        name: string;
+        sizeBytes: number | null;
+        uploadedAt: string | null;
+        downloadUrl: string;
+    } | null;
     message: string;
     proposedAmount: string | null;
     status: string;
@@ -309,6 +316,33 @@ export default function ShowTask({
                                 <p className="text-sm whitespace-pre-wrap">
                                     {application.message}
                                 </p>
+                                {application.resume && (
+                                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-muted/30 px-3.5 py-2.5 text-sm">
+                                        <div className="flex min-w-0 items-center gap-2.5">
+                                            <FileText
+                                                className="size-4 shrink-0 text-primary"
+                                                aria-hidden="true"
+                                            />
+                                            <div className="min-w-0">
+                                                <p className="text-xs font-medium text-muted-foreground">
+                                                    CV / Resume
+                                                </p>
+                                                <p className="truncate font-medium text-foreground">
+                                                    {application.resume.name}
+                                                    {application.resume.sizeBytes !== null
+                                                        ? ` (${formatFileSize(application.resume.sizeBytes)})`
+                                                        : ''}
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <Button size="sm" variant="outline" asChild>
+                                            <a href={application.resume.downloadUrl}>
+                                                <Download className="size-3.5" aria-hidden="true" />
+                                                Download file
+                                            </a>
+                                        </Button>
+                                    </div>
+                                )}
                                 {problemReport?.flaggedApplicants.includes(
                                     application.id,
                                 ) && (

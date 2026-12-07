@@ -286,4 +286,10 @@ return [
         'min_count_for_average' => (int) env('TASKMATE_RATINGS_MIN_COUNT_FOR_AVERAGE', 1),
         'comment_max_length' => 1000,
     ],
+
+    // PROVISIONAL: optional student CV/resume attachment rules.
+    'resume' => [
+        'max_kb' => (int) env('TASKMATE_RESUME_MAX_KB', 5120),
+        'mimes' => ['pdf', 'doc', 'docx'],
+    ],
 ];

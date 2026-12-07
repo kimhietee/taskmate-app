@@ -3,6 +3,7 @@
 use App\Http\Controllers\ClassScheduleController;
 use App\Http\Controllers\Settings\ProfileController;
 use App\Http\Controllers\Settings\SecurityController;
+use App\Http\Controllers\StudentResumeController;
 use App\Http\Controllers\Teams\TeamController;
 use App\Http\Controllers\Teams\TeamInvitationController;
 use App\Http\Controllers\Teams\TeamMemberController;
@@ -17,6 +18,9 @@ Route::middleware(['auth', 'account.active'])->group(function () {
 
     Route::get('settings/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('settings/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::post('settings/profile/resume', [StudentResumeController::class, 'store'])->name('profile.resume.store');
+    Route::delete('settings/profile/resume', [StudentResumeController::class, 'destroy'])->name('profile.resume.destroy');
+    Route::get('settings/profile/resume', [StudentResumeController::class, 'downloadOwn'])->name('profile.resume.download');
 });
 
 Route::middleware(['auth', 'account.active', 'verified'])->group(function () {

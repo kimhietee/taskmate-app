@@ -41,6 +41,19 @@ class ProfileController extends Controller
                         'institutionalEmail' => $user->institutional_email,
                     ]),
             ],
+            'canUploadResume' => $user->isStudent() && ! $user->isAdmin(),
+            'resume' => ($user->isStudent() && ! $user->isAdmin() && $user->hasResume())
+                ? [
+                    'name' => $user->resume_original_name,
+                    'sizeBytes' => $user->resume_size_bytes,
+                    'uploadedAt' => $user->resume_uploaded_at?->toDateTimeString(),
+                    'downloadUrl' => route('profile.resume.download', [], false),
+                ]
+                : null,
+            'resumeConfig' => [
+                'maxKb' => (int) config('taskmate.resume.max_kb', 5120),
+                'mimes' => array_values(config('taskmate.resume.mimes', ['pdf', 'doc', 'docx'])),
+            ],
         ]);
     }
 

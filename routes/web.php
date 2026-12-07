@@ -35,6 +35,7 @@ use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ConversationController;
 use App\Http\Controllers\ConversationMessageReportController;
 use App\Http\Controllers\ClassScheduleController;
+use App\Http\Controllers\StudentResumeController;
 
 Route::inertia('/', 'welcome')->name('home');
 Route::get('/how-it-works', PublicInformationController::class)->defaults('page', 'how-it-works')->name('static.how-it-works');
@@ -183,6 +184,7 @@ Route::middleware(['auth', 'account.active', 'account.verified', 'can.apply'])->
 Route::middleware(['auth', 'account.active', 'account.verified', 'can.post'])->group(function () {
     Route::post('/tasks/{task}/applications/{application}/accept', [ApplicationController::class, 'accept'])->name('tasks.applications.accept');
     Route::post('/tasks/{task}/applications/{application}/decline', [ApplicationController::class, 'decline'])->name('tasks.applications.decline');
+    Route::get('/tasks/{task}/applications/{application}/resume', [StudentResumeController::class, 'downloadForApplication'])->name('tasks.applications.resume');
 });
 
 Route::middleware(['auth', 'account.active'])->get('/users/{user}', [UserProfileController::class, 'show'])->name('users.show');

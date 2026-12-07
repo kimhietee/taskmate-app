@@ -10,6 +10,7 @@ sed -ri "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:${PORT}>/g" /etc/apache2/sites
 # Ensure runtime writable directories exist
 mkdir -p \
     /var/www/html/storage/app/private/evidence \
+    /var/www/html/storage/app/private/resumes \
     /var/www/html/storage/app/public \
     /var/www/html/storage/framework/cache/data \
     /var/www/html/storage/framework/sessions \

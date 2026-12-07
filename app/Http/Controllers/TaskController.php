@@ -78,7 +78,7 @@ class TaskController extends Controller
         $canAct = ! app(SanctionService::class)->suspended($request->user());
 
         $applicants = in_array($task->status, [TaskStatus::Approved, TaskStatus::Assigned], true)
-            ? $task->applications()->with(['applicant:id,name,user_type,verification_status,affiliation', 'conversation'])->latest()->get()->map(fn ($application) => [
+            ? $task->applications()->with(['applicant:id,name,user_type,verification_status,affiliation,resume_path,resume_original_name,resume_size_bytes,resume_uploaded_at', 'conversation'])->latest()->get()->map(fn ($application) => [
                 'id' => $application->id,
                 'applicant' => [
                     'id' => $application->applicant->id,
@@ -89,6 +89,12 @@ class TaskController extends Controller
                     'profileUrl' => route('users.show', $application->applicant, false),
                     'ratingSummary' => $ratingSummaries->forUser($application->applicant),
                 ],
+                'resume' => $application->applicant->hasResume() ? [
+                    'name' => $application->applicant->resume_original_name,
+                    'sizeBytes' => $application->applicant->resume_size_bytes,
+                    'uploadedAt' => $application->applicant->resume_uploaded_at?->toDateTimeString(),
+                    'downloadUrl' => route('tasks.applications.resume', [$task, $application], false),
+                ] : null,
                 'message' => $application->message,
                 'proposedAmount' => $application->proposed_amount,
                 'status' => $application->status->value,

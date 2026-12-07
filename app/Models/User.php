@@ -40,7 +40,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property-read Collection<int, Team> $teams
  */
 #[Fillable(['name', 'first_name', 'middle_initial', 'last_name', 'email', 'password', 'user_type', 'id_number', 'affiliation', 'organization_name', 'position', 'supporting_info'])]
-#[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token', 'class_schedule', 'institutional_email'])]
+#[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token', 'class_schedule', 'institutional_email', 'resume_path', 'resume_original_name', 'resume_mime', 'resume_size_bytes', 'resume_uploaded_at'])]
 class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 {
     public function isAdmin(): bool
@@ -121,6 +121,11 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     public function canRequestStudentVerification(): bool
     {
         return ! $this->isAdmin() && $this->isStudent() && ! $this->isVerified();
+    }
+
+    public function hasResume(): bool
+    {
+        return filled($this->resume_path) && filled($this->resume_original_name);
     }
 
     public function emailVerificationCodes(): HasMany
@@ -222,6 +227,8 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             'user_type' => UserType::class,
             'verification_status' => VerificationStatus::class,
             'class_schedule' => 'array',
+            'resume_size_bytes' => 'integer',
+            'resume_uploaded_at' => 'datetime',
             /* @chisel-2fa */
             'two_factor_confirmed_at' => 'datetime',
             /* @end-chisel-2fa */
